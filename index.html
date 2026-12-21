@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mis finanzas</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#f3f5fd" media="(prefers-color-scheme:light)">
-<meta name="theme-color" content="#0c0f1d" media="(prefers-color-scheme:dark)">
+<meta name="theme-color" content="#4a5b78">
 <meta name="apple-mobile-web-app-title" content="Mis finanzas">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icono-180.png">
@@ -14,7 +13,7 @@
 <style>
 @font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900}
 @font-face{font-family:"Space Grotesk";src:url(titulos.woff2) format("woff2");font-weight:600}
-:root{color-scheme:light dark;--bg:light-dark(#f3f5fd,#0c0f1d);--card:light-dark(#fff,#161a2e);--ink:light-dark(#141830,#f1f3ff);--sub:light-dark(#5a6180,#a6adcb);--linea:light-dark(#e1e6f6,#2a3050);--marca:#3d3fe6;--acento:light-dark(#3d3fe6,#a3a8ff);--suave:light-dark(#e9ebff,#252a52);--mal:light-dark(#c4201a,#ff8c84);--malbg:light-dark(#ffe9e7,#3a1719);--entra:light-dark(#00705c,#3ddcb5);--sIng:#2a5bff;--sGas:#e8590c;--sombra:light-dark(0 6px 20px #2a34781a,0 0 0 1px #242a48)}
+:root{color-scheme:light dark;--noche:light-dark(#4a5b78,#26324a);--menta:#dce8ff;--bg:light-dark(#f2f5fa,#141a26);--card:light-dark(#fff,#1d2534);--ink:light-dark(#24314a,#e8edf6);--sub:light-dark(#5a6780,#a5b0c5);--linea:light-dark(#e2e8f2,#2e394d);--marca:light-dark(#3f5b8c,#8fafe6);--sobre:light-dark(#fff,#101724);--acento:light-dark(#3f5b8c,#a9c1ea);--suave:light-dark(#e6edf8,#2a364c);--mal:light-dark(#b3352c,#f0a099);--malbg:light-dark(#fbeceb,#3d2730);--entra:light-dark(#2f6b4f,#8fd3b0);--sIng:light-dark(#3f6fc0,#5b8be0);--sGas:light-dark(#c0622f,#c96a3a);--sombra:light-dark(0 2px 10px #24314a14,0 0 0 1px #2a3549)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -25,7 +24,8 @@ h2{font-size:20px}
 .col{max-width:640px;margin:0 auto;padding-inline:18px}
 button,input,select{font:inherit;color:inherit}
 button{min-height:44px;border:0;border-radius:14px;background:var(--suave);color:var(--acento);padding:8px 16px;font-weight:600;cursor:pointer}
-button.pri{background:var(--marca);color:#fff}
+button.pri{background:var(--marca);color:var(--sobre)}
+button{transition:transform .15s,background .2s}button:active{transform:scale(.95)}
 button.quitar{background:none;color:var(--mal)}
 :focus-visible{outline:3px solid var(--acento);outline-offset:2px}
 .sub{color:var(--sub);font-size:14px}.mal{color:var(--mal)}
@@ -41,20 +41,58 @@ p{margin:0 0 12px}
 .cab h1{font-size:22px}.logo{flex:none;border-radius:13px;box-shadow:var(--sombra)}@media(max-width:385px){.logo{display:none}}
 .mes{display:flex;align-items:center;background:var(--card);border-radius:14px;box-shadow:var(--sombra);flex:none}
 .mes button{background:none;width:44px;padding:0;font-size:22px}
+.hero{background:var(--noche);color:#fff;border-radius:0 0 24px 24px;padding-bottom:20px;margin-bottom:20px;position:relative;overflow:hidden}
+.hero :focus-visible{outline-color:var(--menta)}.hero .sub{color:#b9c6e6}
+.hero .mes{background:#ffffff1f;box-shadow:none}.hero .mes button{color:#fff}.hero .logo{box-shadow:none}
+.hero .cab{padding-bottom:0}
+.hs{margin:0;color:#c3cfec;font-size:15px}.hl{font-size:clamp(42px,13.500vw,58px);margin:4px 0;letter-spacing:-.02em}#libreT{margin-top:22px}
+.hero .barra{margin:14px 0 20px}
+.acciones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.acciones button{background:none;color:#fff;font-size:13px;font-weight:500;padding:0;display:grid;justify-items:center;gap:7px}
+.acciones span{width:56px;height:56px;border-radius:20px;display:grid;place-items:center;background:#ffffff1f;color:var(--menta);transition:background .2s}
+.acciones button:nth-child(-n+2) span{background:#fff;color:#3f5b8c}.acciones svg{width:26px;height:26px}
+.pulso{display:flex;align-items:center;gap:10px;width:100%;margin-top:18px;background:#ffffff1a;color:#fff;text-align:left;font-weight:500}
+.pulso svg{width:24px;height:24px;flex:none;color:var(--menta)}.pulso.mal svg{color:#ff9a92;animation:campana 1.600s ease 2}
+.bs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.bs button{background:none;padding:0;color:var(--sub);font-size:13px;font-weight:500;display:grid;justify-items:center;gap:6px}
+.bs span{height:96px;width:100%;max-width:28px;display:flex;align-items:flex-end}
+.bs i{display:block;width:100%;border-radius:8px;background:light-dark(#c9d6ec,#3a4a66)}
+.bs [aria-pressed=true]{color:var(--ink);font-weight:600}.bs [aria-pressed=true] i{background:var(--marca)}
+@keyframes sube{from{opacity:0;transform:translateY(18px)}}
+@keyframes crece{from{width:0}}@keyframes alto{from{height:0}}
+@keyframes traza{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes hoja{from{transform:translateY(100%)}}@keyframes ap{from{opacity:0}}
+@keyframes campana{0%,50%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-16deg)}}
+.anima main section>*,.anima #s-pagos>*,.anima #hero>*{animation:sube .5s cubic-bezier(.2,.8,.2,1) backwards}
+.anima main section>:nth-child(2),.anima #hero>:nth-child(2){animation-delay:.05s}.anima main section>:nth-child(3),.anima #hero>:nth-child(3){animation-delay:.1s}.anima main section>:nth-child(4),.anima #hero>:nth-child(5){animation-delay:.15s}.anima main section>:nth-child(n+5){animation-delay:.2s}
+.anima .barra i,.anima .av i{animation:crece .9s cubic-bezier(.2,.8,.2,1) backwards}
+.anima .bs i{animation:alto .7s cubic-bezier(.2,.8,.2,1) backwards}
+.anima #graf .ln{stroke-dasharray:1;animation:traza 1.100s ease-out}
+.av i,.barra i{transition:width .6s cubic-bezier(.2,.8,.2,1)}
+dialog[open]{animation:hoja .32s cubic-bezier(.2,.8,.2,1)}dialog[open]::backdrop{animation:ap .3s}
+#toast:not([hidden]){animation:sube .3s}
 .mes span{font-weight:600;font-size:14px;min-width:66px;text-align:center}
 </style>
+<div class="hero">
 <header class="col cab">
   <img class="logo" alt="BTM" width="46" height="46" src="icono-180.png">
   <div style="flex:1"><span class="sub" id="saludo"></span><h1 id="titulo">Mis finanzas</h1></div>
   <div class="mes"><button id="mesAnt" aria-label="Mes anterior">‹</button><span id="mesTit" aria-live="polite"></span><button id="mesSig" aria-label="Mes siguiente">›</button></div>
 </header>
+<div class="col" id="hero">
+  <p class="hs" id="libreT">Libre este mes</p>
+  <div class="num hl" id="libre">$ 0</div>
+  <div class="tres"><div>Entró<span class="num" id="tIng">$ 0</span></div><div>Salió<span class="num" id="tGas">$ 0</span></div><div>Falta pagar<span class="num" id="tPen">$ 0</span></div></div>
+  <div class="acciones" id="acciones"></div>
+  <button class="pulso" id="pulso" data-ir="pagos" hidden></button>
+</div></div>
 
 <!-- ============ CONTENIDO: cuatro pantallas ============ -->
 <style>
 .aviso{background:var(--suave);border-radius:16px;padding:14px 16px;margin-bottom:16px}
 .tarjetas{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-18px;padding:4px 18px 22px;scroll-padding-inline:18px;scrollbar-width:none}
 .tarjetas::-webkit-scrollbar{display:none}
-.tj{flex:none;width:min(84%,350px);height:196px;scroll-snap-align:start;border-radius:24px;padding:20px;color:#fff;text-align:left;font-weight:400;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 22px #2a347838}
+.tj{flex:none;width:min(84%,350px);height:150px;scroll-snap-align:start;border-radius:24px;padding:20px;color:#fff;text-align:left;font-weight:400;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 22px #2a347838}
 .tj::before,.tj::after{content:"";position:absolute;border-radius:50%;background:#ffffff14;pointer-events:none}
 .tj::before{width:210px;height:210px;right:-60px;top:-90px}.tj::after{width:150px;height:150px;right:30px;bottom:-100px}
 .tj>*{position:relative;z-index:1}
@@ -63,14 +101,14 @@ p{margin:0 0 12px}
 .tj .num{display:block;font-size:clamp(28px,9vw,36px)}
 .tj small{font-size:14px;display:block}
 .barra{display:flex;height:10px;border-radius:5px;overflow:hidden;background:#ffffff3d}
-.barra i{display:block;transition:width .3s}.barra i:first-child{background:#fff}.barra i:last-child{background:repeating-linear-gradient(135deg,#ffffffd9 0 3px,#ffffff30 3px 6px)}
+.barra i{display:block;transition:width .3s}.barra i:first-child{background:var(--menta)}.barra i:last-child{background:repeating-linear-gradient(135deg,#ffffffd9 0 3px,#ffffff30 3px 6px)}
 .tj.mas{background:none;border:2px dashed var(--acento);color:var(--acento);box-shadow:none;align-items:center;justify-content:center;gap:8px;font-weight:600;width:170px}
 .tj.mas::before,.tj.mas::after{display:none}
 .dosT{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .caja{background:var(--card);border-radius:20px;padding:16px;box-shadow:var(--sombra);margin-bottom:16px}
 .dosT .caja{display:flex;align-items:center;gap:8px;padding:14px 10px}.dosT .ico{width:36px;height:36px;border-radius:12px}
 .dosT .num{display:block;font-size:clamp(14px,4vw,20px)}
-.ico{width:44px;height:44px;border-radius:14px;flex:none;display:grid;place-items:center;color:#fff;background:var(--c,#6b7294)}
+.ico{width:44px;height:44px;border-radius:14px;flex:none;display:grid;place-items:center;color:var(--acento);background:var(--suave)}
 .ico svg{width:23px;height:23px}
 .tit{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;margin:6px 0}
 .tit button{background:none;padding:8px 0}
@@ -81,35 +119,44 @@ p{margin:0 0 12px}
 .fila .txt b{display:block;font-weight:600;overflow-wrap:anywhere}
 .fila .num{font-size:16px}
 .chk{width:44px;height:44px;flex:none;padding:0;border-radius:50%;border:2px solid var(--acento);background:none;font-size:20px;color:transparent}
-.chk[aria-pressed=true]{background:var(--marca);border-color:var(--marca);color:#fff}
+.chk[aria-pressed=true]{background:var(--marca);border-color:var(--marca);color:var(--sobre)}
 .tarde .chk{border-color:var(--mal)}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center;justify-items:center}
 .cal small{color:var(--sub);font-size:13px}
 .cal button,.cal span{width:100%;max-width:46px;min-height:44px;padding:0;border-radius:14px;display:grid;place-items:center;font-weight:500;background:none;color:var(--ink)}
 .cal .hoy{box-shadow:inset 0 0 0 2px var(--ink)}
 .cal .pend{background:var(--suave);color:var(--acento);font-weight:600}
-.cal .ok{background:var(--marca);color:#fff}
+.cal .ok{background:var(--marca);color:var(--sobre)}
 .cal .venc{background:var(--malbg);color:var(--mal);font-weight:600}
 .ley{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--sub);margin-top:12px}
 .ley i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
 .chips,.acc{display:flex;flex-wrap:wrap;gap:8px}
-.segm{display:flex;gap:4px;background:var(--suave);border-radius:16px;padding:4px;margin-bottom:14px}
+.segm{display:flex;gap:2px;background:var(--suave);border-radius:16px;padding:4px;margin-bottom:14px}
 .segm button{flex:1;padding-inline:6px;background:none;border-radius:12px}
 .segm [aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 6px #2a347826}
 .busca{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:16px;box-shadow:var(--sombra);padding-left:14px;margin-bottom:12px;color:var(--sub)}
 .busca svg{width:22px;height:22px;flex:none}
 .busca input{flex:1;min-height:50px;border:0;background:none;font-size:16px;color:var(--ink);border-radius:16px;-webkit-appearance:none;appearance:none}
 .dia{margin:16px 0 6px;font-size:14px;color:var(--sub);font-weight:600}
-.av{height:10px;border-radius:5px;background:var(--suave);overflow:hidden;margin:8px 0}.av i{display:block;height:100%;border-radius:5px;background:var(--marca)}
-.bl{display:flex;align-items:center;gap:12px;width:100%;background:none;color:var(--ink);text-align:left;padding:4px 0;font-weight:400;border-radius:10px}.bl>span:last-child{flex:1}.bl+.bl{border-top:1px solid var(--linea);border-radius:0;padding-top:12px;margin-top:8px}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:20px;font-size:13px;color:#dbe4f5}.tres .num{display:block;font-size:clamp(14px,4.2vw,18px);color:#fff}
+.tres div+div{border-left:1px solid #ffffff33;padding-left:10px}
+.lap{width:44px;height:44px;padding:0;flex:none;display:grid;place-items:center}.lap svg{width:22px;height:22px}
+.tj .lap{position:absolute;right:12px;top:12px;background:#ffffff2e;color:#fff;z-index:2}
+.ops{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 18px}
+.ops button{font-weight:500;color:var(--ink);background:var(--bg);box-shadow:inset 0 0 0 1px var(--linea);border-radius:12px;padding:8px 14px;font-size:15px}
+.ops button[aria-pressed=true]{background:var(--marca);color:var(--sobre);box-shadow:none;font-weight:600}
+.ops.gpla{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.ops.gpla button{padding:8px 0;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ops.gdia{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.ops.gdia button{padding:0}
+.ops.gcat{display:grid;margin:6px 0 16px}.ops.gcat button{padding:7px 0;font-size:12px;background:none;box-shadow:none}.ops.gcat button[aria-pressed=true]{background:var(--suave);color:var(--ink);box-shadow:inset 0 0 0 2px var(--acento)}
+details.masop{margin-bottom:14px}summary{min-height:44px;display:flex;align-items:center;color:var(--acento);font-weight:600;cursor:pointer}summary::before{content:"+";font-size:22px;margin-right:8px}details[open] summary::before{content:"−"}
+dialog .pie{position:sticky;bottom:calc(-24px - env(safe-area-inset-bottom));background:var(--card);padding:12px 0 calc(16px + env(safe-area-inset-bottom));margin-bottom:calc(-24px - env(safe-area-inset-bottom));z-index:3}
+.expl{color:var(--sub);font-size:15px;margin:0;flex:1}
+.av{height:8px;border-radius:5px;background:var(--suave);overflow:hidden;margin:8px 0}.av i{display:block;height:100%;border-radius:5px;background:var(--marca)}
+.bl{display:flex;align-items:center;gap:12px;width:100%;background:none;color:var(--ink);text-align:left;padding:4px 0;font-weight:400;border-radius:10px}.bl>span:nth-child(2){flex:1}.bl+.bl{border-top:1px solid var(--linea);border-radius:0;padding-top:12px;margin-top:8px}
 .li{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.li b{font-weight:600;overflow-wrap:anywhere}
 .gr{font-size:26px;margin:4px 0 10px}
 .rap{display:flex;gap:10px;overflow-x:auto;margin-inline:-18px;padding:2px 18px 14px;scrollbar-width:none}.rap::-webkit-scrollbar{display:none}
 .rap button{flex:none;display:flex;align-items:center;gap:10px;background:var(--card);color:var(--sub);box-shadow:var(--sombra);padding:8px 16px 8px 8px;border-radius:18px;font-weight:400;font-size:14px;text-align:left}.rap b{display:block;color:var(--ink);font-weight:600}
-#subs button{font-size:14px;padding-inline:2px}
-.dona{display:block;width:min(100%,250px);margin:6px auto 14px}
-.dona circle{fill:none;stroke-width:17}
-.dona text{text-anchor:middle;fill:var(--ink);font:600 13px "Space Grotesk",Inter,sans-serif}.dona .t2{font:400 7.5px Inter,sans-serif;fill:var(--sub)}
 .dato{display:flex;gap:10px 16px;flex-wrap:wrap;margin:10px 0 4px}
 .dato i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:7px;vertical-align:4px}
 .dato .num{display:block;font-size:16px}
@@ -121,18 +168,21 @@ p{margin:0 0 12px}
   <div class="aviso" id="instalar" hidden><b>Antes de anotar, instala la app.</b> En Safari toca Compartir, luego Agregar a pantalla de inicio, y ábrela siempre desde su ícono. Lo que anotes aquí en Safari no aparece en la app instalada.</div>
 
   <section id="v-inicio">
-    <div class="tarjetas" id="tarjetas" role="group" aria-label="Resumen y cuentas"></div>
-    <div class="dosT" id="dosT"></div>
-    <div class="aviso mal tit" style="margin:0 0 16px" id="alerta" hidden></div>
-    <div class="tit"><h2>Gastos rápidos</h2><button id="edRap">Editar</button></div><div class="rap" id="rapidos"></div>
+    <div class="aviso mal tit" style="margin:0 0 16px;background:var(--malbg)" id="alerta" hidden></div>
+    <div class="tit" style="margin-top:0"><h2>Gastos rápidos</h2><button id="edRap" data-editar>Editar</button></div>
+    <div class="rap" id="rapidos"></div>
     <div id="bloqueRec" hidden><div class="tit"><h2>Por recibir</h2></div><div class="caja" id="porRecibir"></div></div>
-    <div class="tit"><h2>Próximos pagos</h2><button data-ir="pagos">Ver todos</button></div><div class="caja" id="proximos"></div>
-    <div class="tit"><h2>Últimos movimientos</h2><button data-ir="movimientos">Ver todos</button></div><div class="caja" id="ultimos"></div>
+    <div class="tit"><h2>Lo que viene</h2><button data-ir="pagos">Ver todo</button></div><div class="caja" id="proximos"></div>
+    <div class="tit"><h2>Tus cuentas</h2><button data-editar>Editar</button></div>
+    <p class="sub" id="totalC"></p>
+    <div class="tarjetas" id="tarjetas" role="group" aria-label="Cuentas"></div>
+    <div class="tit"><h2>Últimos movimientos</h2><button data-ir="movimientos">Ver todo</button></div><div class="caja" id="ultimos"></div>
   </section>
 
   <section id="v-movimientos" hidden>
     <label class="busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="busca" type="search" placeholder="Buscar en este mes" aria-label="Buscar en este mes" autocomplete="off"></label>
     <div class="segm" id="filtro"><button data-f="todo">Todo</button><button data-f="ingreso">Ingresos</button><button data-f="gasto">Gastos</button></div>
+    <div class="tit"><p class="expl">Lo que entró y salió este mes.</p><button data-editar>Editar</button></div>
     <div id="listaMov"></div>
     <div class="caja" style="margin-top:20px"><h2 style="margin-bottom:8px">Copia de seguridad</h2>
     <p>Tus datos están solo en este teléfono. Guarda una copia cada mes en Archivos o iCloud Drive.</p>
@@ -142,7 +192,9 @@ p{margin:0 0 12px}
   </section>
 
   <section id="v-pagos" hidden>
-    <div class="segm" id="subs"><button data-sub="pagos">Fijos</button><button data-sub="topes">Topes</button><button data-sub="metas">Metas</button><button data-sub="deudas">Deudas</button></div>
+    <div class="ops" id="subs"><button data-sub="pagos">Pagos</button><button data-sub="topes">Presupuesto</button><button data-sub="metas">Metas</button><button data-sub="deudas">Deudas</button><button data-sub="avisos">Recordatorios</button></div>
+    <div class="tit"><p class="expl" id="expl"></p><button data-editar>Editar</button></div>
+    <div id="s-avisos" hidden><div id="avisos"></div><button class="pri" data-nuevo="aviso">Agregar recordatorio</button></div>
     <div id="s-topes" hidden><div id="topes"></div><button class="pri" data-nuevo="tope">Agregar tope</button></div>
     <div id="s-metas" hidden><div id="metas"></div><button class="pri" data-nuevo="meta">Agregar meta</button></div>
     <div id="s-deudas" hidden><div id="deudas"></div><button class="pri" data-nuevo="deuda">Agregar deuda o préstamo</button></div>
@@ -154,15 +206,16 @@ p{margin:0 0 12px}
     <div class="tit" style="margin-top:20px"><h2>Ingresos que se repiten</h2></div><div class="caja" id="fijos"></div><button data-nuevo="fijo">Agregar ingreso mensual</button>
     <div class="caja" id="bloqueCal" style="margin-top:20px" hidden>
       <h2 style="margin-bottom:8px">Que el iPhone te avise</h2>
-      <p>Toca el botón, guarda el archivo y ábrelo para agregarlo a Calendario. El iPhone te avisará a las 8:00 a. m., los días antes que elegiste y el mismo día.</p>
-      <button id="ics">Pasar pagos a Calendario</button>
-      <p class="sub" style="margin:10px 0 0">Si cambias o borras un pago aquí, cámbialo también en Calendario: no se actualiza solo.</p>
+      <p>Toca el botón, guarda el archivo y ábrelo para agregarlo a Calendario. Los pagos te avisan a las 8:00 a. m. y los recordatorios a la hora que les pusiste. Si ya pasaste alguno por separado, puede salirte repetido.</p>
+      <button id="ics">Pasar todo a Calendario</button>
+      <p class="sub" style="margin:10px 0 0">Si cambias o borras algo aquí, cámbialo también en Calendario: no se actualiza solo.</p>
     </div>
     </div>
   </section>
 
   <section id="v-analisis" hidden>
-    <div class="caja"><h2>En qué se fue la plata</h2><p class="sub" id="compara" style="margin:6px 0 0"></p><div id="dona"></div><div id="cats"></div></div>
+    <div class="caja"><h2>En qué se fue la plata</h2><p class="sub" id="compara" style="margin:6px 0 0"></p><div id="cats"></div></div>
+    <div class="caja" id="bloqueSem"><h2 style="margin-bottom:10px">Gastos de la semana</h2><div id="semana"></div></div>
     <div class="caja"><h2>Tus últimos seis meses</h2><p class="sub" style="margin:6px 0 0">Toca un mes para ver sus valores.</p><div class="dato" id="dato" aria-live="polite"></div><svg id="graf" role="img"></svg></div>
   </section>
 </main>
@@ -174,7 +227,7 @@ nav div{max-width:640px;margin:auto;display:grid;grid-template-columns:repeat(5,
 nav button{background:none;padding:4px 0;font-size:13px;font-weight:500;min-height:54px;width:100%;color:var(--sub);display:grid;justify-items:center;gap:2px}
 nav svg{width:25px;height:25px}
 nav button[aria-current=page]{color:var(--acento);font-weight:600}
-nav #mas{width:62px;height:62px;border-radius:22px;margin-top:-32px;place-items:center;color:#fff;background:linear-gradient(135deg,#1f4bea,#7a35e0);box-shadow:0 8px 18px #3d3fe666}
+nav #mas{width:62px;height:62px;border-radius:22px;margin-top:-32px;place-items:center;color:var(--sobre);background:var(--marca);box-shadow:0 4px 12px #24314a40}
 nav #mas svg{width:30px;height:30px}
 #toast{position:fixed;left:16px;right:16px;bottom:calc(112px + env(safe-area-inset-bottom));max-width:560px;margin:auto;background:var(--ink);color:var(--bg);border-radius:16px;padding:8px 8px 8px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;z-index:9}
 #toast button{background:none;color:inherit;text-decoration:underline}
@@ -201,11 +254,11 @@ label input.plata{font:600 30px "Space Grotesk",Inter,sans-serif;min-height:60px
 <dialog id="dMov" aria-labelledby="dMovT"><form novalidate>
   <h2 id="dMovT"></h2>
   <div class="segm" id="mTipo"><button type="button" data-t="gasto">Gasto</button><button type="button" data-t="ingreso">Ingreso</button><button type="button" data-t="traslado">Traslado</button></div>
-  <label>Valor<input class="plata" id="mMonto" inputmode="numeric" autocomplete="off" placeholder="$ 0"></label>
   <p class="sub" id="mAyuda" hidden></p>
   <span class="et" id="mCatT" style="margin:0">Categoría</span><div class="gcat" id="mCat" role="group" aria-label="Categoría"></div>
-  <div class="dos"><label id="mCuentaL"><span id="mCuentaT">Cuenta</span><select id="mCuenta"></select></label><label id="mHaciaL">Hacia<select id="mHacia"></select></label><label>Fecha<input type="date" id="mFecha"></label></div>
-  <label>Descripción (opcional)<input id="mNota" maxlength="80" autocomplete="off"></label>
+  <label>Valor<input class="plata" id="mMonto" inputmode="numeric" autocomplete="off" placeholder="$ 0"></label>
+  <div><label id="mCuentaL"><span id="mCuentaT">Cuenta</span><select id="mCuenta"></select></label><label id="mHaciaL">Hacia<select id="mHacia"></select></label><label>Fecha<input type="date" id="mFecha"></label></div>
+  <label>Detalle (opcional)<input id="mNota" placeholder="Toca uno o escribe" maxlength="80" autocomplete="off"></label>
   <p class="err" role="alert" hidden></p>
   <div class="pie"><button type="button" class="quitar" hidden>Borrar</button><button type="button" class="cerrar">Cancelar</button><button class="pri">Guardar</button></div>
 </form></dialog>
@@ -214,11 +267,13 @@ label input.plata{font:600 30px "Space Grotesk",Inter,sans-serif;min-height:60px
   <h2 id="dPagT"></h2>
   <label>Nombre<input id="pNombre" maxlength="50" autocomplete="off" placeholder="Arriendo, internet…"></label>
   <label>Valor aproximado<input class="plata" id="pMonto" inputmode="numeric" autocomplete="off" placeholder="$ 0"></label>
-  <div class="dos">
-    <label>Día en que vence<select id="pDia"></select></label><label>Se repite<select id="pCada"></select></label>
-    <label>Categoría<select id="pCat"></select></label><label>Primer mes<select id="pDesde"></select></label>
-  </div>
+  <label>Día en que vence<select id="pDia"></select></label>
+  <details class="masop"><summary>Más opciones</summary>
+    <label>Se repite<select id="pCada"></select></label>
+    <label>Categoría<select id="pCat"></select></label>
+    <label>Primer mes<select id="pDesde"></select></label>
   <label>Avisarme en Calendario<select id="pAviso"><option value="0">Solo el mismo día</option><option value="1">1 día antes y el mismo día</option><option value="3">3 días antes y el mismo día</option><option value="7">7 días antes y el mismo día</option></select></label>
+  </details>
   <p class="err" role="alert" hidden></p>
   <div class="pie"><button type="button" class="quitar" hidden>Borrar</button><button type="button" class="cerrar">Cancelar</button><button class="pri">Guardar</button></div>
 </form></dialog>
@@ -231,6 +286,9 @@ label input.plata{font:600 30px "Space Grotesk",Inter,sans-serif;min-height:60px
   <label><span id="xMontoT"></span><input class="plata" id="xMonto" inputmode="numeric" autocomplete="off" placeholder="$ 0"></label>
   <label>Cuánto llevas ya<input id="xLlevo" inputmode="numeric" autocomplete="off" placeholder="$ 0"></label>
   <label>Día en que llega<select id="xDia"></select></label>
+  <label>Fecha<input type="date" id="xFecha"></label>
+  <label>Hora<input type="time" id="xHora"></label>
+  <label>Se repite<select id="xRepite"></select></label>
   <label><span id="xCuentaT"></span><select id="xCuenta"></select></label>
   <label><span id="xMesT"></span><select id="xMes"></select></label>
   <p class="err" role="alert" hidden></p>
@@ -284,8 +342,10 @@ const APAR = {
   Salario: ['#00806a', 'maletin'], 'Trabajo extra': ['#00806a', 'chispa'], Mesada: ['#00806a', 'efectivo'], Ventas: ['#00806a', 'etiqueta'], 'Otros ingresos': ['#00806a', 'mas'],
   Traslado: ['#3d3fe6', 'cambio'], Ahorro: ['#6a4ce2', 'bandera'], Abono: ['#6b7294', 'persona'], 'Préstamo': ['#6b7294', 'persona']
 };
-const COLOR = ['linear-gradient(125deg,#0a50c4,#0879b5)', 'linear-gradient(125deg,#5b2bd6,#a02fc0)', 'linear-gradient(125deg,#005e50,#00845a)', 'linear-gradient(125deg,#a8380a,#cf5a0a)', 'linear-gradient(125deg,#1f2540,#4b5580)'];
+const COLOR = ['#46618f', '#5c5f8a', '#3f6b6b', '#7d5c4a', '#3a4252'];
 const TRAZO = {
+  lapiz: '<path d="M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19zM13.500 7l3.500 3.500"/>',
+  campana: '<path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 2h-15zM10 21h4"/>',
   cambio: '<path d="M4 8.500h15M15 4.500l4 4-4 4M20 15.500H5M9 11.500l-4 4 4 4"/>', bandera: '<path d="M5 21V4M5 5h13l-3 4 3 4H5"/>', persona: '<circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.6-4 3.500-6 7.500-6s6.900 2 7.500 6"/>',
   carro: '<path d="M3 4h2l2.4 11h10L20 7.500H6"/><circle cx="9" cy="19" r="1.300"/><circle cx="16.500" cy="19" r="1.300"/>', plato: '<path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21v-7h-2.500V7c0-2.500 1.200-4 2.500-4z"/>',
   bus: '<rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 11h16M7 17v3M17 17v3M8 14h.01M16 14h.01"/>', casa: '<path d="m3 11 9-7 9 7M5.500 9.500V20h13V9.500M10 20v-6h4v6"/>', rayo: '<path d="M13 3 5 13.500h6L10 21l9-11h-6.500z"/>',
@@ -298,6 +358,7 @@ const TRAZO = {
 const svg = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TRAZO[n] || TRAZO.puntos}</svg>`;
 const VISTAS = ['inicio', 'movimientos', 'pagos', 'analisis'];
 const boton = (v, i, t) => `<button data-v="${v}">${svg(i)}${t}</button>`;
+$('acciones').innerHTML = [['ingreso', 'baja', 'Ingreso'], ['gasto', 'sube', 'Gasto'], ['traslado', 'cambio', 'Traslado'], ['aviso', 'campana', 'Recordar']].map(x => `<button data-acc="${x[0]}"><span>${svg(x[1])}</span>${x[2]}</button>`).join('');
 $('nav').innerHTML = boton('inicio', 'casa', 'Inicio') + boton('movimientos', 'lista', 'Historial') + `<button id="mas" aria-label="Agregar ingreso o gasto">${svg('mas')}</button>` + boton('pagos', 'agenda', 'Plan') + boton('analisis', 'torta', 'Análisis');
 
 // ---------- 2. DATOS EN MEMORIA ----------
@@ -321,8 +382,7 @@ function atrasados(m) {
 }
 
 // ---------- 4. DIBUJAR ----------
-const tono = c => `style="--c:${(APAR[c] || APAR.Otros)[0]}"`;
-const icono = c => `<span class="ico" ${tono(c)}>${svg((APAR[c] || APAR.Otros)[1])}</span>`;
+const icono = c => `<span class="ico">${svg((APAR[c] || APAR.Otros)[1])}</span>`;
 const corto = f => aFecha(f).toLocaleDateString('es-CO', { day: 'numeric', month: 'short' }).replace(' de ', ' ');
 // Hacia dónde va la plata: 1 entra, -1 sale, 0 solo cambia de cuenta.
 const sentido = x => x.tipo === 'ingreso' ? 1 : x.tipo === 'gasto' ? -1 : x.tipo === 'traslado' ? 0 : x.signo;
@@ -330,22 +390,24 @@ const saldo = c => c.inicial + movs.reduce((s, x) => s + (x.tipo === 'traslado' 
 const cuentaDe = x => x.tipo === 'traslado' ? 'De ' + (nomCuenta(x.cuentaId) || 'cuenta borrada') + ' a ' + (nomCuenta(x.haciaId) || 'cuenta borrada') : nomCuenta(x.cuentaId);
 const nomCuenta = id => cuentas.find(c => c.id === id)?.nombre;
 
+// Las filas no se abren al tocarlas: solo se cambian con el lápiz, que sale al tocar Editar.
+const lapiz = (tipo, id, n) => `<button class="lap" data-${tipo}="${esc(id)}" aria-label="Editar ${esc(n)}">${svg('lapiz')}</button>`;
 function filaPago(x) {
   const h = hoy(), tarde = !x.mov && x.fecha < h;
   const faltan = Math.round((aFecha(x.fecha) - aFecha(h)) / 864e5);
   const t = x.mov ? 'Pagado el ' + corto(x.mov.fecha) : tarde ? 'Venció el ' + corto(x.fecha) : faltan === 0 ? 'Vence hoy' : faltan === 1 ? 'Vence mañana' : 'Vence el ' + corto(x.fecha);
-  return `<div class="fila ${tarde ? 'tarde' : ''}"><button class="txt" data-editp="${esc(x.p.id)}">${icono(x.p.categoria)}<span><b>${esc(x.p.nombre)}</b><span class="sub ${tarde ? 'mal' : ''}">${t}</span></span></button><span class="num">${plata(x.mov ? x.mov.monto : x.p.monto)}</span><button class="chk" data-pagar="${esc(x.p.id)}" data-per="${esc(x.periodo)}" aria-pressed="${!!x.mov}" aria-label="Marcar ${esc(x.p.nombre)} como pagado">✓</button></div>`;
+  return `<div class="fila ${tarde ? 'tarde' : ''}"><div class="txt">${icono(x.p.categoria)}<span><b>${esc(x.p.nombre)}</b><span class="sub ${tarde ? 'mal' : ''}">${t}</span></span></div><span class="num">${plata(x.mov ? x.mov.monto : x.p.monto)}</span>${editando ? lapiz('editp', x.p.id, x.p.nombre) : `<button class="chk" data-pagar="${esc(x.p.id)}" data-per="${esc(x.periodo)}" aria-pressed="${!!x.mov}" aria-label="Marcar ${esc(x.p.nombre)} como pagado">✓</button>`}</div>`;
 }
 function filaMov(x, conFecha) {
   const det = [x.nota && (conFecha !== true || !CATS[x.tipo] && x.tipo !== 'traslado') ? x.categoria : '', cuentaDe(x), conFecha === true ? corto(x.fecha) : ''].filter(Boolean).join(', ');
-  return `<div class="fila"><button class="txt" data-editm="${esc(x.id)}">${icono(x.categoria)}<span><b>${esc(x.nota || x.categoria)}</b><span class="sub">${esc(det)}</span></span></button><span class="num" ${sentido(x) > 0 ? 'style="color:var(--entra)"' : ''}>${['−', '', '+'][sentido(x) + 1]} ${plata(x.monto)}</span></div>`;
+  return `<div class="fila"><div class="txt">${icono(x.categoria)}<span><b>${esc(x.nota || x.categoria)}</b><span class="sub">${esc(det)}</span></span></div><span class="num" ${sentido(x) > 0 ? 'style="color:var(--entra)"' : ''}>${['−', '', '+'][sentido(x) + 1]} ${plata(x.monto)}</span>${editando ? lapiz('editm', x.id, x.nota || x.categoria) : ''}</div>`;
 }
 const totalDe = (m, tipo, hasta = 31) => suma(movs.filter(x => x.tipo === tipo && x.fecha.startsWith(m) && +x.fecha.slice(8) <= hasta));
 
 function dibujar() {
   for (const v of VISTAS) $('v-' + v).hidden = !listo || v !== vista;
   document.querySelectorAll('nav [data-v]').forEach(b => b.dataset.v === vista ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
-  $('mas').disabled = !listo;
+  $('mas').disabled = !listo; $('hero').hidden = vista !== 'inicio';
   $('mesTit').textContent = mayus(aFecha(mes).toLocaleDateString('es-CO', { month: 'short' }).replace('.', '')) + ' ' + mes.slice(0, 4);
   const hr = new Date().getHours();
   $('saludo').textContent = vista !== 'inicio' ? '' : hr < 12 ? 'Buenos días' : hr < 19 ? 'Buenas tardes' : 'Buenas noches';
@@ -358,16 +420,21 @@ function dibujar() {
   const ing = totalDe(mes, 'ingreso'), gas = totalDe(mes, 'gasto');
   const porPagar = pend.reduce((s, x) => s + x.p.monto, 0), flujo = n => delMes.reduce((s, x) => s + (sentido(x) === n ? x.monto : 0), 0), entra = flujo(1), sale = flujo(-1);
   // El ahorro y los préstamos no son gasto ni ingreso, pero sí cambian lo que queda libre.
-  const libre = entra - sale - porPagar, base = Math.max(entra, sale + porPagar, 1);
+  const libre = entra - sale - porPagar;
 
   // Inicio: tarjetas. Se conserva hasta dónde había deslizado la persona.
   const pos = $('tarjetas').scrollLeft;
-  $('tarjetas').innerHTML = `<div class="tj" id="tjLibre" style="background:linear-gradient(125deg,#1f4bea,#7a35e0)"><div class="arr"><span>${libre < 0 ? 'Te falta este mes' : 'Libre este mes'}</span>${svg('chispa')}</div><div><span class="num" id="libre">${plata(Math.abs(libre))}</span><small>${porPagar ? 'Ya descontando ' + plata(porPagar) + ' por pagar' : 'No tienes pagos pendientes'}</small></div><div class="barra" aria-hidden="true"><i style="width:${sale / base * 100}%"></i><i style="width:${porPagar / base * 100}%"></i></div></div>`
-    + cuentas.slice().sort((a, b) => (a.creado || 0) - (b.creado || 0)).map(c => `<button class="tj" data-cta="${esc(c.id)}" style="background:${COLOR[c.color] || COLOR[0]}"><span class="arr"><span>${esc(c.nombre)}</span>${svg(c.tipo)}</span><span><small>${{ efectivo: 'Efectivo', banco: 'Banco', ahorro: 'Ahorros' }[c.tipo] || ''}</small><span class="num">${plata(saldo(c))}</span></span></button>`).join('')
+  $('libreT').textContent = libre < 0 ? 'Te falta este mes' : 'Libre este mes'; contar('libre', Math.abs(libre));
+  contar('tIng', entra); contar('tGas', sale); contar('tPen', porPagar);
+  const av = avisosPend(), venc = pend.filter(x => x.fecha < hoy()).length + av.filter(pasado).length, dh = pend.filter(x => x.fecha === hoy()).length + av.filter(p => p.fecha === hoy() && !pasado(p)).length;
+  $('pulso').hidden = !(venc || dh); $('pulso').classList.toggle('mal', !!venc);
+  $('pulso').innerHTML = svg('campana') + `<span>${[venc ? venc + (venc > 1 ? ' vencidos' : ' vencido') : '', dh ? dh + ' para hoy' : ''].filter(Boolean).join(' y ')}</span>`;
+  $('totalC').hidden = !cuentas.length; $('totalC').textContent = cuentas.length ? 'En total tienes ' + plata(cuentas.reduce((a, c) => a + saldo(c), 0)) : '';
+  dibujarSemana();
+  $('tarjetas').innerHTML = '' + cuentas.slice().sort((a, b) => (a.creado || 0) - (b.creado || 0)).map(c => `<div class="tj" style="background:${COLOR[c.color] || COLOR[0]}"><span class="arr"><span>${esc(c.nombre)}</span>${editando ? '' : svg(c.tipo)}</span><span><small>${{ efectivo: 'Efectivo', banco: 'Banco', ahorro: 'Ahorros' }[c.tipo] || ''}</small><span class="num">${plata(saldo(c))}</span></span>${editando ? lapiz('cta', c.id, c.nombre) : ''}</div>`).join('')
     + `<button class="tj mas" data-cta="">${svg('mas')}Agregar cuenta</button>`;
   $('tarjetas').scrollLeft = pos;
-  $('dosT').innerHTML = [['Ingresos', ing, 'baja', '#00806a', 'tIng'], ['Gastos', gas, 'sube', '#d14b08', 'tGas']].map(x => `<div class="caja"><span class="ico" style="--c:${x[3]}">${svg(x[2])}</span><div><span class="sub">${x[0]}</span><span class="num" id="${x[4]}">${plata(x[1])}</span></div></div>`).join('');
-  $('proximos').innerHTML = pend.slice(0, 3).map(filaPago).join('')
+  $('proximos').innerHTML = [...pend.map(x => [x.fecha + '08:00', filaPago(x)]), ...av.map(p => [p.fecha + p.hora, filaAviso(p)])].sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0).slice(0, 4).map(x => x[1]).join('')
     || (lista.length ? '<p style="margin:0">Todo lo de este mes está pagado.</p>' : '<p>Guarda el arriendo, el internet y lo demás que pagas cada mes, y verás aquí qué falta.</p><button class="pri" data-ir="pagos">Agregar mis pagos</button>');
   $('ultimos').innerHTML = delMes.slice(0, 5).map(x => filaMov(x, true)).join('') || '<p style="margin:0">Nada anotado en este mes. Toca + para empezar.</p>';
 
@@ -396,16 +463,12 @@ function dibujar() {
   const usados = pagos.map(p => p.nombre);
   $('chips').innerHTML = COMUNES.map((x, i) => usados.includes(x[0]) ? '' : `<button data-sug="${i}">${x[0]}</button>`).join('');
   $('sug').hidden = pagos.length > 3;
-  $('bloqueCal').hidden = !bajar || !pagos.length;
+  $('bloqueCal').hidden = !bajar || !(pagos.length || avisosPend().length);
 
-  // Análisis: dona. Cada categoría conserva siempre su color.
+  // Análisis: en qué se fue la plata
   const porCat = {};
   delMes.filter(x => x.tipo === 'gasto').forEach(x => porCat[x.categoria] = (porCat[x.categoria] || 0) + x.monto);
-  const grupos = {};
-  for (const k of [...CATS.gasto, ...Object.keys(porCat).filter(k => !CATS.gasto.includes(k))]) if (porCat[k]) { const t = (APAR[k] || APAR.Otros)[0]; grupos[t] = (grupos[t] || 0) + porCat[k]; }
-  const R = 62, L = 2 * Math.PI * R, G = Object.entries(grupos); let ac = 0;
-  $('dona').innerHTML = gas ? `<svg class="dona" viewBox="0 0 160 160" role="img" aria-label="Gastos por categoría, detalle abajo">${G.map(([t, v]) => { const l = v / gas * L, hueco = G.length > 1 ? Math.min(1.6, l / 2) : 0, s = `<circle cx="80" cy="80" r="${R}" style="stroke:${t}" stroke-dasharray="${l - hueco} ${L - l + hueco}" stroke-dashoffset="${-ac}" transform="rotate(-90 80 80)"/>`; ac += l; return s; }).join('')}<text class="t2" x="80" y="70">Gastaste</text><text x="80" y="87">${plata(gas)}</text></svg>` : '';
-  $('cats').innerHTML = Object.entries(porCat).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div class="fila">${icono(k)}<span style="flex:1">${esc(k)}</span><span class="num">${plata(v)}</span><span class="sub" style="width:42px;text-align:right">${Math.round(v / gas * 100)}%</span></div>`).join('')
+  $('cats').innerHTML = Object.entries(porCat).sort((a, b) => b[1] - a[1]).map(([k, v], i, l) => `<div class="fila">${icono(k)}<span style="flex:1"><span class="li"><b>${esc(k)}</b><span class="num">${plata(v)}</span></span>${avance(v, l[0][1])}<span class="sub">${v / gas < .01 ? 'Menos del 1' : Math.round(v / gas * 100)}% de lo que gastaste</span></span></div>`).join('')
     || '<p style="margin:12px 0 0">No hay gastos en este mes. Toca + para anotar el primero.</p>';
   const ant = desdeIndice(indice(mes) - 1), actual = mes === h.slice(0, 7), tope = actual ? +h.slice(8) : 31, A = totalDe(ant, 'gasto', tope), B = totalDe(mes, 'gasto', tope), dif = A ? Math.round((B - A) / A * 100) : 0;
   $('compara').textContent = !A ? '' : (dif ? Math.abs(dif) + '% ' + (dif > 0 ? 'más' : 'menos') : 'Lo mismo') + (dif ? ' que en ' : ' de ') + aFecha(ant).toLocaleDateString('es-CO', { month: 'long' }) + (actual ? ' a esta altura del mes' : '');
@@ -423,7 +486,7 @@ function grafica() {
   const X = i => x0 + (x1 - x0) * i / 5, Y = v => y0 - (y0 - y1) * v / max;
   const cifra = v => v >= 1e6 ? (v / 1e6).toLocaleString('es-CO', { maximumFractionDigits: 1 }) + ' M' : v >= 1e3 ? Math.round(v / 1e3) + ' mil' : String(v);
   const linea = l => l.map((v, i) => (i ? 'L' : 'M') + X(i) + ' ' + Y(v)).join(''), k = ms.indexOf(elegido);
-  const hay = mayor > 1, serie = (l, c) => `<path d="${linea(l)}L${X(5)} ${y0}L${X(0)} ${y0}Z" style="fill:${c};opacity:.1"/><path d="${linea(l)}" style="fill:none;stroke:${c};stroke-width:2.5;stroke-linejoin:round"/><circle cx="${X(k)}" cy="${Y(l[k])}" r="6" style="fill:${c};stroke:var(--card);stroke-width:2"/>`;
+  const hay = mayor > 1, serie = (l, c) => `<path d="${linea(l)}L${X(5)} ${y0}L${X(0)} ${y0}Z" style="fill:${c};opacity:.1"/><path d="${linea(l)}" style="fill:none;stroke:${c};stroke-width:2.5;stroke-linejoin:round" class="ln" pathLength="1"/><circle cx="${X(k)}" cy="${Y(l[k])}" r="6" style="fill:${c};stroke:var(--card);stroke-width:2"/>`;
   s.setAttribute('viewBox', `0 0 ${W} ${H}`);
   s.setAttribute('aria-label', ms.map((m, i) => `${nomMes(m)}: ingresos ${plata(I[i])}, gastos ${plata(E[i])}`).join('. '));
   s.innerHTML = (hay ? [0, max / 2, max] : [0]).map(v => `<line x1="${x0}" x2="${x1}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--linea)"/><text x="${x0 - 8}" y="${Y(v) + 4}" text-anchor="end">${cifra(v)}</text>`).join('')
@@ -446,25 +509,26 @@ const avance = (v, t, c) => `<div class="av"><i style="width:${Math.max(0, Math.
 
 function filaFijo(p, m) {
   const f = vence(p, m);
-  return `<div class="fila"><button class="txt" data-plan="${esc(p.id)}">${icono(p.categoria)}<span><b>${esc(p.nombre)}</b><span class="sub">${f < hoy() ? 'Esperado el ' : 'Llega el '}${corto(f)}</span></span></button><span class="num" style="color:var(--entra)">${plata(p.monto)}</span><button class="chk" data-recibir="${esc(p.id)}" aria-label="Confirmar que llegó ${esc(p.nombre)}">✓</button></div>`;
+  return `<div class="fila"><div class="txt">${icono(p.categoria)}<span><b>${esc(p.nombre)}</b><span class="sub">${f < hoy() ? 'Esperado el ' : 'Llega el '}${corto(f)}</span></span></div><span class="num" style="color:var(--entra)">${plata(p.monto)}</span>${editando ? lapiz('plan', p.id, p.nombre) : `<button class="chk" data-recibir="${esc(p.id)}" aria-label="Confirmar que llegó ${esc(p.nombre)}">✓</button>`}</div>`;
 }
 function dibujarPlan() {
-  for (const s of ['pagos', 'topes', 'metas', 'deudas']) $('s-' + s).hidden = s !== sub;
+  for (const s of ['pagos', 'topes', 'metas', 'deudas', 'avisos']) $('s-' + s).hidden = s !== sub;
   document.querySelectorAll('#subs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.sub === sub));
 
   // Rápidos y por recibir, en Inicio
   $('rapidos').innerHTML = de('rapido').map(p => `<button data-rap="${esc(p.id)}">${icono(p.categoria)}<span><b>${esc(p.nombre)}</b>${editando ? 'Editar' : plata(p.monto)}</span></button>`).join('') + `<button data-nuevo="rapido"><span class="ico">${svg('mas')}</span><span><b>Crear</b>uno nuevo</span></button>`;
-  $('edRap').hidden = !de('rapido').length; $('edRap').textContent = editando ? 'Listo' : 'Editar';
+  document.querySelectorAll('[data-editar]').forEach(b => { b.textContent = editando ? 'Listo' : 'Editar'; b.setAttribute('aria-pressed', editando); });
+  $('expl').textContent = editando ? 'Toca el lápiz de lo que quieras cambiar.' : { pagos: 'Lo que pagas y recibes cada mes.', topes: 'Cuánto quieres gastar como máximo.', metas: 'Lo que estás ahorrando y para cuándo.', deudas: 'Lo que debes y lo que te deben.', avisos: 'Lo que no se te puede olvidar.' }[sub];
   const fj = fijosDe(mes);
   $('bloqueRec').hidden = !fj.length; $('porRecibir').innerHTML = fj.map(p => filaFijo(p, mes)).join('');
 
   // Ingresos fijos
-  $('fijos').innerHTML = de('fijo').map(p => { const m = movs.find(x => x.fijoId === p.id && x.periodo === mes); return m || !fj.includes(p) ? `<div class="fila"><button class="txt" data-plan="${esc(p.id)}">${icono(p.categoria)}<span><b>${esc(p.nombre)}</b><span class="sub">${m ? 'Recibido el ' + corto(m.fecha) : 'Empieza en ' + nomMes(p.desde)}</span></span></button><span class="num">${plata(m ? m.monto : p.monto)}</span></div>` : filaFijo(p, mes); }).join('') || '<p style="margin:0">Agrega tu salario o mesada. Cada mes la app te lo propone y tú confirmas cuando llegue.</p>';
+  $('fijos').innerHTML = de('fijo').map(p => { const m = movs.find(x => x.fijoId === p.id && x.periodo === mes); return m || !fj.includes(p) ? `<div class="fila"><div class="txt">${icono(p.categoria)}<span><b>${esc(p.nombre)}</b><span class="sub">${m ? 'Recibido el ' + corto(m.fecha) : 'Empieza en ' + nomMes(p.desde)}</span></span></div><span class="num">${plata(m ? m.monto : p.monto)}</span>${editando ? lapiz('plan', p.id, p.nombre) : ''}</div>` : filaFijo(p, mes); }).join('') || '<p style="margin:0">Agrega tu salario o mesada. Cada mes la app te lo propone y tú confirmas cuando llegue.</p>';
 
   // Presupuesto
   const T = de('tope').map(p => ({ p, g: gastoCat(p.categoria, mes) })), tt = suma(T.map(x => x.p)), tg = T.reduce((s, x) => s + x.g, 0);
   const estadoT = (g, t) => g > t ? `<span class="mal">Te pasaste por ${plata(g - t)}</span>` : `${g >= t * .8 ? 'Ojo, te quedan solo' : 'Te quedan'} ${plata(t - g)}`;
-  $('topes').innerHTML = T.length ? `<div class="caja"><span class="sub">Gastado de tu presupuesto</span><div class="num gr">${plata(tg)} <span class="sub">de ${plata(tt)}</span></div>${avance(tg, tt, tg > tt ? 'var(--mal)' : '')}</div><div class="caja">${T.map(({ p, g }) => `<button class="bl" data-plan="${esc(p.id)}">${icono(p.categoria)}<span><span class="li"><b>${esc(p.categoria)}</b><span class="num">${plata(g)}</span></span>${avance(g, p.monto, g > p.monto ? 'var(--mal)' : (APAR[p.categoria] || APAR.Otros)[0])}<span class="sub">${estadoT(g, p.monto)} de ${plata(p.monto)}</span></span></button>`).join('')}</div>` : '<div class="caja">Pon un tope mensual a una categoría, por ejemplo mercado, y verás cuánto te queda para gastar.</div>';
+  $('topes').innerHTML = T.length ? `<div class="caja"><span class="sub">Gastado de tu presupuesto</span><div class="num gr">${plata(tg)} <span class="sub">de ${plata(tt)}</span></div>${avance(tg, tt, tg > tt ? 'var(--mal)' : '')}</div><div class="caja">${T.map(({ p, g }) => `<div class="bl">${icono(p.categoria)}<span><span class="li"><b>${esc(p.categoria)}</b><span class="num">${plata(g)}</span></span>${avance(g, p.monto, g > p.monto ? 'var(--mal)' : '')}<span class="sub">${estadoT(g, p.monto)} de ${plata(p.monto)}</span></span>${editando ? lapiz('plan', p.id, p.nombre || p.categoria) : ''}</div>`).join('')}</div>` : '<div class="caja">Pon un tope mensual a una categoría, por ejemplo mercado, y verás cuánto te queda para gastar.</div>';
   const mal = T.filter(x => x.g > x.p.monto).map(x => x.p.categoria);
   $('alerta').hidden = !mal.length; $('alerta').innerHTML = mal.length ? `<b>Te pasaste del presupuesto en ${esc(mal.join(', '))}.</b> <button data-ver="topes">Ver</button>` : '';
 
@@ -475,31 +539,85 @@ function dibujarPlan() {
     const este = -movs.reduce((s, x) => s + (x.metaId === p.id && x.fecha.startsWith(act) ? x.signo * x.monto : 0), 0);
     const cuota = Math.ceil((resta + este) / Math.max(n, 1) / 100) * 100;
     const t = resta <= 0 ? 'Meta cumplida.' : n < 1 ? `La fecha ya pasó. Te faltan ${plata(resta)}.` : `Guarda <b>${plata(cuota)} al mes</b> para llegar en ${nomMes(p.hasta).toLowerCase()}.${este > 0 ? ` Este mes llevas ${plata(este)}.` : ''}`;
-    return `<div class="caja"><button class="bl" data-plan="${esc(p.id)}"><span class="ico" style="--c:#6a4ce2">${svg('bandera')}</span><span><span class="li"><b>${esc(p.nombre)}</b><span class="num">${Math.max(0, Math.floor(v / p.monto * 100))}%</span></span><span class="sub">${plata(v)} de ${plata(p.monto)}</span></span></button>${avance(v, p.monto, '#6a4ce2')}<p style="margin:10px 0 14px">${t}</p><div class="acc"><button class="pri" data-ahorrar="${esc(p.id)}">Guardar plata</button>${v > 0 ? `<button data-sacar="${esc(p.id)}">Sacar</button>` : ''}</div></div>`;
+    return `<div class="caja"><div class="bl"><span class="ico">${svg('bandera')}</span><span><span class="li"><b>${esc(p.nombre)}</b><span class="num">${Math.max(0, Math.floor(v / p.monto * 100))}%</span></span><span class="sub">${plata(v)} de ${plata(p.monto)}</span></span>${editando ? lapiz('plan', p.id, p.nombre || p.categoria) : ''}</div>${avance(v, p.monto)}<p style="margin:10px 0 14px">${t}</p><div class="acc"><button class="pri" data-ahorrar="${esc(p.id)}">Guardar plata</button>${v > 0 ? `<button data-sacar="${esc(p.id)}">Sacar</button>` : ''}</div></div>`;
   }).join('') || '<div class="caja">Crea una meta, como un viaje o un computador, y verás cuánto guardar cada mes para llegar a tiempo.</div>';
+
+  // Recordatorios
+  const hechos = de('aviso').filter(p => p.hecho).sort((a, b) => a.hecho < b.hecho ? 1 : -1).slice(0, 5), pn = avisosPend();
+  $('avisos').innerHTML = `<div class="caja">${pn.map(filaAviso).join('') || 'Anota lo que no quieres olvidar: pagar el parcial, cobrar una plata, renovar algo. Le pones fecha y hora.'}</div>` + (hechos.length ? `<div class="tit"><h2>Hechos</h2></div><div class="caja">${hechos.map(filaAviso).join('')}</div>` : '');
 
   // Deudas
   const D = de('deuda'), tot = s => D.filter(p => p.sentido === s).reduce((a, p) => a + falta(p), 0);
-  $('deudas').innerHTML = (D.length ? `<div class="dosT">${[['Te deben', 'meDeben', 'baja', '#00806a'], ['Debes', 'debo', 'sube', '#d14b08']].map(x => `<div class="caja"><span class="ico" style="--c:${x[3]}">${svg(x[2])}</span><div><span class="sub">${x[0]}</span><span class="num">${plata(tot(x[1]))}</span></div></div>`).join('')}</div>` : '')
-    + (D.map(p => { const r = falta(p), mio = p.sentido === 'debo', c = mio ? '#d14b08' : '#00806a'; return `<div class="caja"><button class="bl" data-plan="${esc(p.id)}"><span class="ico" style="--c:${c}">${svg('persona')}</span><span><span class="li"><b>${esc(p.nombre)}</b><span class="num">${plata(r)}</span></span><span class="sub">${r ? (mio ? 'Le debes' : 'Te debe') + ', de ' + plata(p.monto) : 'Saldada'}</span></span></button>${avance(p.monto - r, p.monto, c)}${r ? `<div class="acc" style="margin-top:14px"><button data-abonar="${esc(p.id)}">Anotar abono</button></div>` : ''}</div>`; }).join('')
+  $('deudas').innerHTML = (D.length ? `<div class="dosT">${[['Te deben', 'meDeben', 'baja', '#00806a'], ['Debes', 'debo', 'sube', '#d14b08']].map(x => `<div class="caja"><span class="ico">${svg(x[2])}</span><div><span class="sub">${x[0]}</span><span class="num">${plata(tot(x[1]))}</span></div></div>`).join('')}</div>` : '')
+    + (D.map(p => { const r = falta(p), mio = p.sentido === 'debo'; return `<div class="caja"><div class="bl"><span class="ico">${svg('persona')}</span><span><span class="li"><b>${esc(p.nombre)}</b><span class="num">${plata(r)}</span></span><span class="sub">${r ? (mio ? 'Le debes' : 'Te debe') + ', de ' + plata(p.monto) : 'Saldada'}</span></span>${editando ? lapiz('plan', p.id, p.nombre || p.categoria) : ''}</div>${avance(p.monto - r, p.monto)}${r ? `<div class="acc" style="margin-top:14px"><button data-abonar="${esc(p.id)}">Anotar abono</button></div>` : ''}</div>`; }).join('')
       || '<div class="caja">Anota a quién le prestaste o quién te prestó, y ve registrando los abonos.</div>');
 }
 
-// Un solo formulario sirve para las cinco cosas: cada una muestra solo sus campos.
+// ---------- RECORDATORIOS Y MOVIMIENTO EN PANTALLA ----------
+const REPITE = { no: 'No se repite', semana: 'Cada semana', mes: 'Cada mes', ano: 'Cada año' };
+const avisosPend = () => de('aviso').filter(p => !p.hecho).sort((a, b) => (a.fecha + a.hora < b.fecha + b.hora ? -1 : 1));
+const ahora = () => dos(new Date().getHours()) + ':' + dos(new Date().getMinutes());
+const pasado = p => p.fecha < hoy() || (p.fecha === hoy() && p.hora < ahora());
+const horaTxt = h => new Date(2000, 0, 1, +h.slice(0, 2), +h.slice(3)).toLocaleTimeString('es-CO', { hour: 'numeric', minute: '2-digit' });
+// Siguiente fecha de un recordatorio que se repite, siempre después de hoy.
+function proxima(p) {
+  for (let k = 1; ; k++) {
+    let f;
+    if (p.repite === 'semana') { const d = aFecha(p.fecha); d.setDate(d.getDate() + 7 * k); f = iso(d); }
+    else { const m = desdeIndice(indice(p.fecha) + k * (p.repite === 'ano' ? 12 : 1)); f = m + '-' + dos(Math.min(p.dia, diasDe(m))); }
+    if (f > hoy()) return f;
+  }
+}
+function filaAviso(p) {
+  const t = pasado(p) && !p.hecho, d = Math.round((aFecha(p.fecha) - aFecha(hoy())) / 864e5);
+  const c = (d === 0 ? 'Hoy' : d === 1 ? 'Mañana' : d === -1 ? 'Ayer' : corto(p.fecha)) + ', ' + horaTxt(p.hora);
+  return `<div class="fila ${t ? 'tarde' : ''}"><div class="txt"><span class="ico">${svg('campana')}</span><span><b>${esc(p.nombre)}</b><span class="sub ${t ? 'mal' : ''}">${p.hecho ? 'Hecho el ' + corto(p.hecho) : c + (p.repite !== 'no' ? ', ' + REPITE[p.repite].toLowerCase() : '')}</span></span></div>${editando ? lapiz('plan', p.id, p.nombre) : ''}${p.hecho || editando ? '' : `<button class="chk" data-hecho="${esc(p.id)}" aria-label="Marcar ${esc(p.nombre)} como hecho">✓</button>`}</div>`;
+}
+async function marcarHecho(p) {
+  const antes = limpio(p), v = p.repite === 'no' ? { ...antes, hecho: hoy() } : { ...antes, fecha: proxima(p) };
+  if (await intentar(() => colPla.doc(p.id).set(v))) avisar(p.repite === 'no' ? 'Hecho' : 'Hecho. El próximo es el ' + corto(v.fecha), () => intentar(() => colPla.doc(p.id).set(antes)));
+}
+// Los números suben o bajan hasta su nuevo valor.
+const calma = matchMedia('(prefers-reduced-motion: reduce)'), antesN = {};
+function contar(id, n) {
+  const a = antesN[id] ?? 0, t0 = performance.now(); antesN[id] = n;
+  if (a === n || calma.matches || document.hidden) { $(id).textContent = plata(n); return; }
+  $(id).textContent = plata(a);
+  const paso = t => { if (antesN[id] !== n) return; const k = Math.min(1, Math.max(0, (t - t0) / 700)), e = 1 - (1 - k) ** 3; $(id).textContent = plata(a + (n - a) * e); if (k < 1) requestAnimationFrame(paso); };
+  requestAnimationFrame(paso);
+  setTimeout(() => { if (antesN[id] === n) $(id).textContent = plata(n); }, 900);
+}
+// Al entrar a una pantalla, su contenido aparece en cascada.
+let relojAnima;
+function animar() { document.body.classList.remove('anima'); void document.body.offsetWidth; document.body.classList.add('anima'); clearTimeout(relojAnima); relojAnima = setTimeout(() => document.body.classList.remove('anima'), 1300); }
+
+// Gastos de los últimos siete días.
+let diaSel = null;
+function dibujarSemana() {
+  $('bloqueSem').hidden = mes !== hoy().slice(0, 7); if ($('bloqueSem').hidden) return;
+  const ds = Array.from({ length: 7 }, (_, i) => { const d = aFecha(hoy()); d.setDate(d.getDate() - 6 + i); return iso(d); });
+  const g = ds.map(f => suma(movs.filter(x => x.tipo === 'gasto' && x.fecha === f))), mx = Math.max(...g, 1), tot = g.reduce((a, b) => a + b, 0);
+  if (!ds.includes(diaSel)) diaSel = hoy();
+  const k = ds.indexOf(diaSel);
+  $('semana').innerHTML = `<div class="li"><span class="sub">${diaSel === hoy() ? 'Hoy' : nomDia(diaSel)}</span><span class="sub">Total ${plata(tot)}</span></div><div class="num gr">${plata(g[k])}</div><div class="bs">${ds.map((f, i) => `<button data-d7="${f}" aria-pressed="${i === k}" aria-label="${nomDia(f)}: ${plata(g[i])}"><span><i style="height:${g[i] ? Math.max(6, g[i] / mx * 100) : 3}%;animation-delay:${i * 50}ms"></i></span>${'DLMMJVS'[aFecha(f).getDay()]}</button>`).join('')}</div>`;
+}
+
+// Un solo formulario sirve para las seis cosas: cada una muestra solo sus campos.
 const ESQ = {
   tope: { t: ['Nuevo tope', 'Editar tope'], c: ['xCat', 'xMonto'], monto: 'Tope al mes', borrado: 'Tope borrado' },
   meta: { t: ['Nueva meta', 'Editar meta'], c: ['xNombre', 'xMonto', 'xLlevo', 'xMes'], monto: 'Cuánto necesitas', nombre: 'Viaje, computador…', mes: 'Para cuándo', borrado: 'Meta borrada. Sus aportes siguen en Historial.' },
   deuda: { t: ['Nueva deuda o préstamo', 'Editar deuda'], c: ['xSent', 'xNombre', 'xMonto', 'xCuenta'], monto: 'Valor total', nombre: 'Nombre de la persona', cuenta: 'Mover la plata ya en', borrado: 'Deuda borrada. Sus abonos siguen en Historial.' },
   rapido: { t: ['Nuevo gasto rápido', 'Editar gasto rápido'], c: ['xNombre', 'xMonto', 'xCat', 'xCuenta'], monto: 'Valor', nombre: 'Bus, almuerzo, tinto…', cuenta: 'Sale de', borrado: 'Gasto rápido borrado' },
+  aviso: { t: ['Nuevo recordatorio', 'Editar recordatorio'], c: ['xNombre', 'xFecha', 'xHora', 'xRepite'], nombre: 'Pagar la matrícula, cobrarle a…', borrado: 'Recordatorio borrado' },
   fijo: { t: ['Nuevo ingreso mensual', 'Editar ingreso mensual'], c: ['xNombre', 'xMonto', 'xDia', 'xCat', 'xCuenta', 'xMes'], monto: 'Valor', nombre: 'Salario, mesada…', cuenta: 'Llega a', mes: 'Primer mes', borrado: 'Ingreso mensual borrado' }
 };
-const CAMPO = { xNombre: 'nombre', xMonto: 'monto', xLlevo: 'llevo', xCat: 'categoria', xDia: 'dia', xMes: 'hasta', xCuenta: 'cuentaId', xSent: 'sentido' };
+const CAMPO = { xNombre: 'nombre', xMonto: 'monto', xLlevo: 'llevo', xCat: 'categoria', xDia: 'dia', xMes: 'hasta', xCuenta: 'cuentaId', xSent: 'sentido', xFecha: 'fecha', xHora: 'hora', xRepite: 'repite' };
 function abrirPlan(clase, id, v) {
   const e = ESQ[clase], a = indice(hoy());
   form = { tipo: 'plan', id, extra: { clase } };
   for (const c of Object.keys(CAMPO)) $(c).closest('label').hidden = !e.c.includes(c) || (c === 'xCuenta' && (!cuentas.length || (clase === 'deuda' && !!id)));
   $('xNombre').value = v.nombre || ''; $('xNombre').placeholder = e.nombre || ''; ponPlata('xMonto', v.monto); ponPlata('xLlevo', v.llevo);
-  $('xMontoT').textContent = e.monto; $('xCuentaT').textContent = e.cuenta || ''; $('xMesT').textContent = e.mes || '';
+  $('xMontoT').textContent = e.monto || ''; $('xFecha').value = v.fecha || hoy(); $('xHora').value = v.hora || '09:00'; opciones('xRepite', Object.entries(REPITE), v.repite || 'no'); $('xCuentaT').textContent = e.cuenta || ''; $('xMesT').textContent = e.mes || '';
   let l = clase === 'fijo' ? CATS.ingreso : CATS.gasto;
   if (clase === 'tope') l = l.filter(c => c === v.categoria || !de('tope').some(p => p.categoria === c));
   opciones('xCat', l.map(c => [c, c]), v.categoria || l[0]);
@@ -521,10 +639,12 @@ function leerPlan() {
 async function guardarPlan(id, v) {
   const viejo = planes.find(p => p.id === id), { cuentaId, ...sin } = v, nuevaDeuda = v.clase === 'deuda' && !id;
   const doc = id ? colPla.doc(id) : colPla.doc(), dato = { ...(v.clase === 'deuda' ? sin : v), creado: viejo?.creado || Date.now() };
-  if (nuevaDeuda) dato.fecha = hoy(); else if (viejo?.fecha) dato.fecha = viejo.fecha;
+  if (nuevaDeuda) dato.fecha = hoy(); else if (v.clase === 'deuda' && viejo?.fecha) dato.fecha = viejo.fecha;
+  if (v.clase === 'aviso') dato.dia = +v.fecha.slice(8);
   await doc.set(dato);
   // Prestar saca plata de la cuenta; que te presten la mete.
   if (nuevaDeuda && cuentaId) await colMov.doc('prestamo-' + doc.id).set({ creado: Date.now(), tipo: 'prestamo', deudaId: doc.id, signo: v.sentido === 'debo' ? 1 : -1, monto: v.monto, categoria: 'Préstamo', nota: v.nombre, fecha: hoy(), cuentaId });
+  return { ...dato, id: doc.id };
 }
 // Anota con un toque y deja deshacer.
 let ultimoToque = 0, ultimoTexto = '';   // evita anotar doble si se toca dos veces seguidas
@@ -536,10 +656,14 @@ async function anotar(id, dato, texto) {
 }
 const avisoTope = x => { const t = x.tipo === 'gasto' && de('tope').find(p => p.categoria === x.categoria), g = t ? gastoCat(x.categoria, x.fecha.slice(0, 7)) : 0; return t && g > t.monto ? `. Te pasaste del tope de ${x.categoria} por ${plata(g - t.monto)}` : ''; };
 function toquePlan(s) {
-  const p = planes.find(y => y.id === (s.plan || s.rap || s.recibir || s.ahorrar || s.sacar || s.abonar));
-  if (s.sub || s.ver) { sub = s.sub || s.ver; s.ver ? ir('pagos') : dibujar(); return true; }
+  const p = planes.find(y => y.id === (s.plan || s.rap || s.recibir || s.ahorrar || s.sacar || s.abonar || s.hecho));
+  if (s.sub || s.ver) { sub = s.sub || s.ver; if (s.ver) ir('pagos'); else { editando = false; dibujar(); animar(); } return true; }
   else if (s.nuevo) { if (s.nuevo === 'tope' && de('tope').length >= CATS.gasto.length) avisar('Ya tienes tope en todas las categorías.'); else abrirPlan(s.nuevo, null, {}); return true; }
+  else if ('editar' in s) { editando = !editando; dibujar(); return true; }
+  else if (s.acc) { if (s.acc === 'aviso') abrirPlan('aviso', null, {}); else abrirMov(null, { fecha: hoy() }, { tipo: s.acc }); return true; }
+  else if (s.d7) { diaSel = s.d7; dibujarSemana(); return true; }
   else if (!p) return false;
+  else if (s.hecho) marcarHecho(p);
   else if (s.plan || (s.rap && editando)) abrirPlan(p.clase, p.id, p);
   else if (s.rap) anotar(null, { tipo: 'gasto', monto: p.monto, categoria: p.categoria, nota: p.nombre, fecha: hoy(), cuentaId: nomCuenta(p.cuentaId) ? p.cuentaId : null }, p.nombre + ' anotado');
   else if (s.recibir) anotar('fijo-' + p.id + '-' + mes, { tipo: 'ingreso', monto: p.monto, categoria: p.categoria, nota: p.nombre, fecha: mes === hoy().slice(0, 7) ? hoy() : vence(p, mes), cuentaId: nomCuenta(p.cuentaId) ? p.cuentaId : null, fijoId: p.id, periodo: mes }, p.nombre + ' recibido');
@@ -550,9 +674,9 @@ function toquePlan(s) {
 
 // ---------- 6. GUARDAR Y BORRAR ----------
 let reloj;
-function avisar(t, deshacer) {
+function avisar(t, deshacer, boton) {
   const [s, b] = $('toast').children;
-  s.textContent = t; b.hidden = !deshacer; b.onclick = () => { $('toast').hidden = true; deshacer(); };
+  s.textContent = t; b.hidden = !deshacer; b.textContent = boton || 'Deshacer'; b.onclick = () => { $('toast').hidden = true; deshacer(); };
   $('toast').hidden = false; clearTimeout(reloj); reloj = setTimeout(() => $('toast').hidden = true, 6000);
 }
 async function intentar(f) {
@@ -575,13 +699,17 @@ function ponTipo(t, cat) {
   if (tras && $('mCuenta').value === $('mHacia').value) $('mHacia').value = cuentas.find(c => c.id !== $('mCuenta').value)?.id || '';
   if (cat && CATS[t] && !l.includes(cat)) l.push(cat);
   ponCat(l, CATS[t] ? cat || l[0] : tras ? 'Traslado' : cat);
+  pintarOps($('dMov'));
 }
 const ponCat = (l, c) => { form.extra.cat = c; $('mCat').innerHTML = l.map(k => `<button type="button" data-cat="${esc(k)}" aria-pressed="${k === c}">${icono(k)}${esc(k)}</button>`).join(''); };
-$('mCat').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; form.extra.cat = b.dataset.cat; $('mCat').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+$('mCat').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; form.extra.cat = b.dataset.cat; pintarOps($('dMov')); $('mCat').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
 const ponPlata = (id, n) => $(id).value = n ? plata(n) : '';
 function abrir(d, titulo, conBorrar) {
   d.querySelector('h2').textContent = titulo; d.querySelector('.quitar').hidden = !conBorrar; d.querySelector('.err').hidden = true;
+  d.querySelectorAll('details').forEach(x => x.open = false);
+  pintarOps(d);
   if (!d.open) d.showModal();
+  d.scrollTop = 0;
 }
 // extra: {tipo, pagoId, periodo}. Si trae pagoId, es el pago de una factura mensual.
 function abrirMov(id, v, extra) {
@@ -623,6 +751,67 @@ const leer = () => form.tipo === 'plan' ? leerPlan() : form.tipo === 'cta' ? { n
   : form.tipo === 'mov' ? { monto: numero($('mMonto').value), categoria: form.extra.cat, cuentaId: $('mCuenta').value || null, haciaId: form.extra.tipo === 'traslado' ? $('mHacia').value || null : null, fecha: $('mFecha').value, nota: $('mNota').value.trim() }
   : { nombre: $('pNombre').value.trim(), monto: numero($('pMonto').value), dia: +$('pDia').value, cada: +$('pCada').value, categoria: $('pCat').value, desde: $('pDesde').value, aviso: +$('pAviso').value };
 
+// ---------- ELEGIR EN VEZ DE ESCRIBIR ----------
+// Cada campo muestra debajo sus opciones para tocar. Escribir sigue siendo posible.
+const DETALLE = {
+  Transporte: ['Bus', 'Metro', 'Taxi', 'Gasolina', 'Parqueadero'], 'Comida fuera': ['Almuerzo', 'Desayuno', 'Café', 'Domicilio', 'Mecato'], Mercado: ['Mercado del mes', 'Tienda', 'Aseo'], Vivienda: ['Arriendo', 'Arreglos'],
+  Servicios: ['Luz, agua y gas', 'Internet', 'Celular'], Suscripciones: ['Música', 'Streaming'], Estudio: ['Fotocopias', 'Matrícula', 'Libros'], Salud: ['Droguería', 'Cita', 'Gimnasio'], Ropa: ['Ropa', 'Zapatos'], Ocio: ['Salida', 'Cine', 'Regalo'], Deudas: ['Tarjeta', 'Cuota'],
+  Salario: ['Quincena', 'Pago del mes'], 'Trabajo extra': ['Turno', 'Proyecto']
+};
+const NOMBRES = {
+  pago: COMUNES, meta: [['Viaje'], ['Computador'], ['Celular'], ['Moto'], ['Emergencias'], ['Estudio']], deuda: [['Mamá'], ['Papá'], ['Hermano'], ['Amigo'], ['Banco']],
+  aviso: [['Pagar matrícula'], ['Cobrar una plata'], ['Pagar tarjeta'], ['Renovar documento'], ['Cita médica'], ['Cumpleaños']],
+  rapido: [['Bus', 'Transporte'], ['Metro', 'Transporte'], ['Almuerzo', 'Comida fuera'], ['Café', 'Comida fuera'], ['Gasolina', 'Transporte'], ['Recarga', 'Servicios']],
+  fijo: [['Salario', 'Salario'], ['Mesada', 'Mesada'], ['Trabajo extra', 'Trabajo extra'], ['Arriendo que recibo', 'Otros ingresos']], cta: [['Efectivo', 'efectivo'], ['Banco', 'banco'], ['Ahorros', 'ahorro']]
+};
+const BAJOS = [5e3, 1e4, 15e3, 2e4, 3e4, 5e4, 1e5, 2e5], ALTOS = [5e4, 1e5, 2e5, 5e5, 1e6, 15e5, 2e6, 3e6];
+const masDias = n => { const d = aFecha(hoy()); d.setDate(d.getDate() + n); return iso(d); };
+const COMO = { mCuenta: 'sel', mHacia: 'sel', pCada: 'sel', pAviso: 'sel', cTipo: 'sel', xSent: 'sel', xCuenta: 'sel', xRepite: 'sel', pCat: 'cat', xCat: 'cat', pDia: 'dia', xDia: 'dia', mMonto: 'plata', pMonto: 'plata', xMonto: 'plata', cSaldo: 'plata', mFecha: '', mNota: '', pNombre: '', xNombre: '', cNombre: '', xFecha: '', xHora: '' };
+function montos(id) {
+  const x = form.extra;
+  if (id === 'cSaldo') return [0, ...ALTOS.slice(0, 7)];
+  if (id === 'pMonto') return [3e4, 5e4, 8e4, 1e5, 2e5, 5e5, 8e5, 1e6];
+  if (id === 'xMonto') return x.clase === 'rapido' ? BAJOS : x.clase === 'meta' ? [2e5, 5e5, 1e6, 2e6, 3e6, 5e6, 8e6, 1e7] : ALTOS;
+  if (x.tipo === 'abono') { const p = planes.find(y => y.id === x.deudaId), f = p ? falta(p, form.id) : 0; return [f, Math.round(f / 2), ...BAJOS.filter(n => n < f)]; }
+  // Primero los valores que ya usaste en esa categoría.
+  const usados = movs.filter(m => m.tipo === x.tipo && m.categoria === x.cat).sort((a, b) => (b.creado || 0) - (a.creado || 0)).map(m => m.monto);
+  return [...[...new Set(usados)].slice(0, 3), ...(x.tipo === 'gasto' ? BAJOS : ALTOS)];
+}
+function listaDe(id) {
+  const k = COMO[id];
+  if (k === 'plata') return [...new Set(montos(id))].filter(n => n > 0 || id === 'cSaldo').slice(0, 8).map(n => [plata(n), n.toLocaleString('es-CO')]);
+  if (k) return [...$(id).options].filter(o => id !== 'mHacia' || o.value !== $('mCuenta').value).map(o => [o.value, k === 'dia' ? o.value : o.textContent]);
+  if (id === 'mFecha') return [[hoy(), 'Hoy'], [masDias(-1), 'Ayer'], [masDias(-2), 'Antier']];
+  if (id === 'xFecha') return [[hoy(), 'Hoy'], [masDias(1), 'Mañana'], [masDias(7), 'En una semana'], [masDias(30), 'En un mes']];
+  if (id === 'xHora') return ['07:00', '09:00', '12:00', '15:00', '18:00', '20:00'].map(h => [h, horaTxt(h)]);
+  if (id === 'mNota') return (DETALLE[form.extra.cat] || []).map(t => [t, t]);
+  return (NOMBRES[{ pNombre: 'pago', cNombre: 'cta', xNombre: form.extra.clase }[id]] || []).map(x => [x[0], x[0]]);
+}
+for (const id of Object.keys(COMO)) {
+  const o = document.createElement('div'); o.className = 'ops ' + ({ cat: 'gcat', dia: 'gdia', plata: 'gpla' }[COMO[id]] || ''); o.dataset.de = id; o.setAttribute('role', 'group');
+  if (['sel', 'cat', 'dia'].includes(COMO[id])) $(id).hidden = true;
+  $(id).closest('label').after(o);
+}
+function pintarOps(d) {
+  if (!form) return;
+  d.querySelectorAll('.ops').forEach(o => {
+    const id = o.dataset.de, el = $(id), l = el.closest('label').hidden ? [] : listaDe(id);
+    o.hidden = !l.length; o.setAttribute('aria-label', el.closest('label').textContent.trim().slice(0, 40));
+    o.innerHTML = l.map(([v, t]) => `<button type="button" data-op="${esc(v)}" aria-pressed="${el.value === v}">${COMO[id] === 'cat' ? icono(v) : ''}${esc(t)}</button>`).join('');
+  });
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.ops button'); if (!b || !form) return;
+  const id = b.parentNode.dataset.de, el = $(id), v = b.dataset.op;
+  el.value = id === 'mNota' && el.value === v ? '' : v;
+  // Al elegir un nombre conocido, la categoría se pone sola.
+  const par = { pNombre: ['pago', 'pCat'], cNombre: ['cta', 'cTipo'], xNombre: [form.extra.clase, 'xCat'] }[id], c = par && NOMBRES[par[0]]?.find(x => x[0] === v)?.[1];
+  if (c && [...$(par[1]).options].some(o => o.value === c)) $(par[1]).value = c;
+  if (id === 'mCuenta' && $('mHacia').value === v) $('mHacia').value = cuentas.find(x => x.id !== v)?.id || '';
+  pintarOps(b.closest('dialog'));
+});
+document.addEventListener('input', e => { const d = e.target.closest('dialog'); if (d && form && e.target.id in COMO) d.querySelectorAll(`.ops[data-de="${e.target.id}"] button`).forEach(b => b.setAttribute('aria-pressed', b.dataset.op === e.target.value)); });
+
 for (const id of ['mMonto', 'pMonto', 'cSaldo', 'xMonto', 'xLlevo']) $(id).addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g, '') ? plata(numero(e.target.value.replace(/\D/g, '').slice(0, 12))) : ''; });
 $('mTipo').addEventListener('click', e => e.target.dataset.t && ponTipo(e.target.dataset.t));
 
@@ -649,10 +838,10 @@ for (const d of [$('dMov'), $('dPag'), $('dCta'), $('dPlan')]) {
       else if (d && v.monto > falta(d, id)) fallo = 'Es más de lo que falta: ' + plata(falta(d, id)) + '.';
       else if (m && v.monto > hay) fallo = 'En la meta solo hay ' + plata(hay) + '.';
     }
-    const problema = tipo !== 'mov' && !(tipo === 'plan' && v.clase === 'tope') && !v.nombre ? 'Escribe el nombre.' : tipo !== 'cta' && !v.monto ? 'Escribe el valor.' : tipo === 'mov' && !v.fecha ? 'Elige la fecha.' : fallo;
+    const problema = tipo !== 'mov' && !(tipo === 'plan' && v.clase === 'tope') && !v.nombre ? 'Escribe el nombre.' : tipo !== 'cta' && v.clase !== 'aviso' && !v.monto ? 'Escribe el valor.' : tipo === 'mov' && !v.fecha ? 'Elige la fecha.' : v.clase === 'aviso' && !(v.fecha && v.hora) ? 'Elige la fecha y la hora.' : fallo;
     err.textContent = problema; err.hidden = !problema; if (problema) return;
     const b = d.querySelector('.pri'); b.disabled = true;
-    let ok;
+    let ok, cal = null;
     if (tipo === 'mov') {
       const antes = movs.find(x => x.id === id);
       // Un pago mensual siempre usa el mismo id por mes: así nunca se anota dos veces.
@@ -660,27 +849,26 @@ for (const d of [$('dMov'), $('dPag'), $('dCta'), $('dPlan')]) {
       const dato = { ...(antes ? limpio(antes) : { creado: Date.now() }), ...v, tipo: extra.tipo };
       for (const k of ['pagoId', 'fijoId', 'periodo', 'metaId', 'deudaId', 'signo']) if (extra[k]) dato[k] = extra[k];
       ok = await intentar(() => doc.set(dato));
-    } else if (tipo === 'plan') ok = await intentar(() => guardarPlan(id, v));
+    } else if (tipo === 'plan') ok = await intentar(async () => { const p = await guardarPlan(id, v); if (p.clase === 'aviso') cal = () => guardarArchivo('recordatorio.ics', crearICS([], [p])); });
     else if (tipo === 'cta') {
       // Se guarda el saldo con el que empezó: el actual sale de sumarle los movimientos.
       const c = cuentas.find(x => x.id === id), { saldo: s, ...resto } = v;
       const inicial = !c ? s : $('cSaldo').value === extra.antes ? c.inicial : s - (saldo(c) - c.inicial);
       ok = await intentar(() => (id ? colCta.doc(id) : colCta.doc()).set({ ...resto, inicial, creado: c?.creado || Date.now() }));
-    } else ok = await intentar(() => (id ? colPag.doc(id) : colPag.doc()).set(v));
+    } else ok = await intentar(() => { const d = id ? colPag.doc(id) : colPag.doc(); if (!id) cal = () => guardarArchivo('pago.ics', crearICS([{ ...v, id: d.id }], [])); return d.set(v); });
     b.disabled = false;
-    if (ok) { d.close(); avisar((extra.pagoId && !id ? 'Pagado y anotado como gasto' : 'Guardado') + (tipo === 'mov' ? avisoTope({ ...v, tipo: extra.tipo }) : '')); }
+    if (ok) { d.close(); if (cal && bajar) avisar('Guardado', cal, 'Avisarme en el iPhone'); else avisar((extra.pagoId && !id ? 'Pagado y anotado como gasto' : 'Guardado') + (tipo === 'mov' ? avisoTope({ ...v, tipo: extra.tipo }) : '')); }
   });
 }
 
 // ---------- 8. TOQUES EN LA PANTALLA ----------
-function ir(v) { vista = v; if (location.hash !== '#' + v) location.hash = v; dibujar(); scrollTo(0, 0); }
+function ir(v) { vista = v; editando = false; if (location.hash !== '#' + v) location.hash = v; dibujar(); animar(); scrollTo(0, 0); }
 addEventListener('hashchange', () => { const v = location.hash.slice(1); if (VISTAS.includes(v) && v !== vista) { vista = v; dibujar(); } });
 $('mesAnt').onclick = () => { mes = desdeIndice(indice(mes) - 1); dibujar(); };
 $('mesSig').onclick = () => { mes = desdeIndice(indice(mes) + 1); dibujar(); };
 $('mas').onclick = () => abrirMov(null, { fecha: mes === hoy().slice(0, 7) ? hoy() : mes + '-01' }, { tipo: 'gasto' });
 $('busca').addEventListener('input', () => dibujar());
 const ro = new ResizeObserver(() => grafica()); ro.observe($('graf'));
-$('edRap').onclick = () => { editando = !editando; dibujar(); };
 $('nuevoPago').onclick = () => abrirPago(null, {});
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const s = b.dataset;
@@ -702,11 +890,11 @@ document.addEventListener('click', e => {
 });
 
 // ---------- 9. ARCHIVOS: CALENDARIO Y CSV ----------
-function crearICS() {
+function crearICS(ps = pagos, as = avisosPend()) {
   const t = s => s.replace(/([\\,;])/g, '\\$1').replace(/\n/g, ' ');
   const sello = new Date().toISOString().replace(/[-:]|\.\d+/g, '');
   const l = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Mis finanzas//ES', 'CALSCALE:GREGORIAN'];
-  for (const p of pagos) {
+  for (const p of ps) {
     const f = vence(p, p.desde).replace(/-/g, '');
     // Días 29 a 31: en los meses cortos se usa el último día disponible.
     const regla = p.dia > 28 ? 'BYMONTHDAY=' + Array.from({ length: p.dia - 27 }, (_, i) => 28 + i).join(',') + ';BYSETPOS=-1' : 'BYMONTHDAY=' + p.dia;
@@ -714,6 +902,12 @@ function crearICS() {
       'RRULE:FREQ=MONTHLY;INTERVAL=' + p.cada + ';' + regla, 'SUMMARY:' + t('Pagar ' + p.nombre + ' (' + plata(p.monto) + ')'));
     for (const a of p.aviso ? [p.aviso, 0] : [0]) l.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + t('Pagar ' + p.nombre), 'TRIGGER:' + (a ? '-P' + a + 'D' : 'PT0S'), 'END:VALARM');
     l.push('END:VEVENT');
+  }
+  for (const p of as) {
+    const f = p.fecha.replace(/-/g, ''), h = p.hora.replace(':', '') + '00', dias = 'BYMONTHDAY=' + Array.from({ length: p.dia - 27 }, (_, i) => 28 + i).join(',') + ';BYSETPOS=-1';
+    l.push('BEGIN:VEVENT', 'UID:' + p.id + '@mis-finanzas', 'DTSTAMP:' + sello, 'DTSTART:' + f + 'T' + h, 'DURATION:PT15M', 'SUMMARY:' + t(p.nombre));
+    if (p.repite !== 'no') l.push('RRULE:FREQ=' + { semana: 'WEEKLY', mes: 'MONTHLY;' + (p.dia > 28 ? dias : 'BYMONTHDAY=' + p.dia), ano: 'YEARLY' }[p.repite]);
+    l.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + t(p.nombre), 'TRIGGER:PT0S', 'END:VALARM', 'END:VEVENT');
   }
   l.push('END:VCALENDAR');
   // El formato pide partir las líneas largas.
@@ -762,7 +956,7 @@ function revisar(t) {
     && d.pagos.every(x => txt(x.id) && txt(x.nombre) && num(x.monto) && x.dia >= 1 && x.dia <= 31 && CADA[x.cada] && per(x.desde));
   d.cuentas ??= []; d.planes ??= [];
   if (!ok || !Array.isArray(d.cuentas) || !d.cuentas.every(x => txt(x.id) && txt(x.nombre) && Number.isFinite(x.inicial) && COLOR[x.color])
-    || !Array.isArray(d.planes) || !d.planes.every(x => txt(x.id) && ESQ[x.clase] && num(x.monto) && (x.clase === 'tope' ? txt(x.categoria) : txt(x.nombre)) && (x.clase !== 'meta' || per(x.hasta)) && (x.clase !== 'fijo' || (per(x.desde) && x.dia >= 1 && x.dia <= 31)))) throw 0;
+    || !Array.isArray(d.planes) || !d.planes.every(x => txt(x.id) && ESQ[x.clase] && (x.clase === 'aviso' ? /^\d{4}-(0[1-9]|1[0-2])-\d{2}$/.test(x.fecha) && /^\d{2}:\d{2}$/.test(x.hora) && REPITE[x.repite] && x.dia >= 1 && x.dia <= 31 : num(x.monto)) && (x.clase === 'tope' ? txt(x.categoria) : txt(x.nombre)) && (x.clase !== 'meta' || per(x.hasta)) && (x.clase !== 'fijo' || (per(x.desde) && x.dia >= 1 && x.dia <= 31)))) throw 0;
   return d;
 }
 let nueva = null;
@@ -786,7 +980,7 @@ if (VISTAS.includes(location.hash.slice(1))) vista = location.hash.slice(1);
 try { movs = cargar('movs'); pagos = cargar('pagos'); cuentas = cargar('cuentas'); planes = cargar('planes'); listo = true; verUltima(); }
 catch (e) { $('estado').textContent = 'No se pudieron leer los datos guardados. Si usas navegación privada, abre la app en modo normal.'; $('estado').hidden = false; }
 $('instalar').hidden = navigator.standalone !== false;   // solo sale en Safari del iPhone sin instalar
-dibujar();
+dibujar(); animar();
 navigator.storage?.persist?.();                          // pide al teléfono no borrar los datos
 navigator.serviceWorker?.register('sw.js');              // permite abrir sin internet
 // Si la app quedó abierta de un día para otro, se actualiza la fecha.

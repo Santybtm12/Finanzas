@@ -1,5 +1,5 @@
 // Guarda la app en el teléfono para que abra sin internet.
-const CAJA = 'mis-finanzas-v4';
+const CAJA = 'mis-finanzas-v6';
 const ARCHIVOS = ['./', 'manifest.json', 'inter.woff2', 'titulos.woff2', 'icono-180.png', 'icono-512.png'];
 
 self.addEventListener('install', e => {
