@@ -138,7 +138,7 @@ dialog[open]{animation:hoja .32s cubic-bezier(.2,.8,.2,1)}dialog[open]::backdrop
 .chips,.acc{display:flex;flex-wrap:wrap;gap:8px}
 .segm{display:flex;gap:2px;background:var(--suave);border-radius:16px;padding:4px;margin-bottom:14px}
 .segm button{flex:1;padding-inline:6px;background:none;border-radius:12px}
-.segm [aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 6px #2a347826}
+.segm [aria-pressed=true]{background:var(--marca);color:var(--sobre);box-shadow:0 2px 6px #2a347826}
 .busca{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:16px;box-shadow:var(--sombra);padding-left:14px;margin-bottom:12px;color:var(--sub)}
 .busca svg{width:22px;height:22px;flex:none}
 .busca input{flex:1;min-height:50px;border:0;background:none;font-size:16px;color:var(--ink);border-radius:16px;-webkit-appearance:none;appearance:none}
@@ -250,6 +250,7 @@ nav #mas svg{width:30px;height:30px}
 #toast{position:fixed;left:16px;right:16px;bottom:calc(112px + env(safe-area-inset-bottom));max-width:560px;margin:auto;background:var(--ink);color:var(--bg);border-radius:16px;padding:8px 8px 8px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;z-index:9}
 #toast button{background:none;color:inherit;text-decoration:underline}
 dialog{border:0;padding:20px 18px calc(24px + env(safe-area-inset-bottom));margin:auto auto 0;width:100%;max-width:640px;max-height:92dvh;overflow:auto;border-radius:26px 26px 0 0;background:var(--card);color:var(--ink)}
+dialog:focus{outline:none}
 dialog::backdrop{background:#080a1aa6}
 dialog h2{margin:0 0 14px}
 dialog label:not(.busca),.et{display:block;font-size:14px;font-weight:600;margin-bottom:14px}
@@ -443,11 +444,14 @@ const dibujar = tapar(() => {
   const porPagar = pend.reduce((s, x) => s + x.p.monto, 0), flujo = n => delMes.reduce((s, x) => s + (sentido(x) === n ? x.monto : 0), 0), entra = flujo(1), sale = flujo(-1);
   // El ahorro y los préstamos no son gasto ni ingreso, pero sí cambian lo que queda libre.
   // Lo que falta por pagar no se descuenta: baja solo cuando lo marcas como pagado.
-  const libre = entra - sale;
+  // Se recorre en el orden en que lo anotaste. Un gasto baja lo que hay en ese momento, nunca por debajo de cero:
+  // lo que gastaste antes de anotar un ingreso ya estaba pagado y no se le resta a ese ingreso.
+  let libre = 0, previo0 = 0;
+  for (const x of delMes.slice().sort((a, b) => (a.creado || 0) - (b.creado || 0))) { libre += sentido(x) * x.monto; if (libre < 0) { previo0 -= libre; libre = 0; } }
 
   // Inicio: tarjetas. Se conserva hasta dónde había deslizado la persona.
   const pos = $('tarjetas').scrollLeft;
-  $('libreT').textContent = libre < 0 ? 'Gastaste de más este mes' : 'Te queda este mes'; contar('libre', Math.abs(libre));
+  $('libreT').textContent = 'Te queda este mes'; contar('libre', libre);
   dibujarResumen(libre, porPagar, gas);
   $('ojo').innerHTML = svg(oculto ? 'ojono' : 'ojo'); $('ojo').setAttribute('aria-label', oculto ? 'Mostrar valores' : 'Ocultar valores');
   contar('tIng', entra); contar('tGas', sale); contar('tPen', porPagar);
@@ -455,7 +459,7 @@ const dibujar = tapar(() => {
   const vacio = t => `<p style="margin:0">${t}</p>`, pagados = lista.filter(x => x.mov);
   $('detalle3').hidden = !abierto;
   $('detalle3').innerHTML = abierto === 'ing' ? delMes.filter(x => sentido(x) > 0).map(x => filaMov(x, true)).join('') || vacio('Aún no has anotado ingresos este mes.')
-    : abierto === 'gas' ? delMes.filter(x => sentido(x) < 0).map(x => filaMov(x, true)).join('') || vacio('Aún no has anotado gastos este mes.')
+    : abierto === 'gas' ? (previo0 && entra ? `<p class="sub">${plata(previo0)} los gastaste antes de anotar el ingreso, así que no se descuentan.</p>` : '') + (delMes.filter(x => sentido(x) < 0).map(x => filaMov(x, true)).join('') || vacio('Aún no has anotado gastos este mes.'))
     : abierto === 'pen' ? (pend.length ? '<p class="sub">Toca el círculo cuando lo hayas pagado. Ahí se descuenta.</p>' + pend.map(filaPago).join('') : vacio(lista.length ? 'Ya pagaste todo lo de este mes.' : 'Aún no tienes pagos mensuales. Agrégalos en Plan > Pagos.'))
       + (pagados.length ? '<p class="dia">Ya pagados</p>' + pagados.map(filaPago).join('') : '')
       + (pend.length ? `<p class="sub" style="margin:10px 0 0">Cuando pagues todo, ${libre - porPagar < 0 ? 'te faltarán' : 'te quedarán'} ${plata(Math.abs(libre - porPagar))}.</p>` : '') : '';
@@ -747,6 +751,7 @@ function abrir(d, titulo, conBorrar) {
   d.querySelectorAll('details').forEach(x => x.open = false);
   pintarOps(d);
   if (!d.open) d.showModal();
+  d.tabIndex = -1; d.focus();   // evita que quede marcado el primer botón
   d.scrollTop = 0;
 }
 // extra: {tipo, pagoId, periodo}. Si trae pagoId, es el pago de una factura mensual.
